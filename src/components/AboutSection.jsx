@@ -86,10 +86,10 @@ export default function AboutSection() {
 
             <div className="mt-6">
               <a
-                href="#why-choose-us"
+                href="/services"
                 className="inline-flex items-center gap-2 bg-[#0B2D4D] hover:bg-[#123E63] text-white font-semibold text-sm px-6 py-3 rounded-full shadow-md transition-all duration-200 hover:-translate-y-0.5"
               >
-                <span>Learn More</span>
+                <span>Explore Our Services</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
