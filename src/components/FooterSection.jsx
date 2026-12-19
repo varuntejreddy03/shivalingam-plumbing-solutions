@@ -382,7 +382,7 @@ export default function FooterSection({ preselectedService, onSelectService }) {
       {/* Bottom Copyright Bar (extra bottom padding on mobile for sticky action bar) */}
       <div className="bg-[#0B2D4D] text-white pt-4 pb-20 sm:py-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-200 sm:pr-20 text-center sm:text-left">
-          <p>© 2026 {SITE_CONFIG.companyName}. All Rights Reserved.</p>
+          <p>© 2026 {SITE_CONFIG.companyName}. All Rights Reserved. Website by StaffArc</p>
           <div className="flex items-center gap-2.5">
             <span className="h-[1px] w-8 bg-[#F59E0B]" />
             <span className="font-medium tracking-wide text-white">

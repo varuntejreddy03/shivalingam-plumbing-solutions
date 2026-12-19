@@ -33,7 +33,7 @@ export default function AboutSection() {
           >
             <div className="relative rounded-2xl overflow-hidden shadow-xl bg-[#0B2D4D] aspect-[4/3] lg:aspect-[5/4]">
               <SafeImage
-                src="https://images.unsplash.com/photo-1512207736890-6ffed8a84e8d?auto=format&fit=crop&w=1000&q=80"
+                src="/media/bathroom-8.webp"
                 alt="Construction worker inspecting and tying structural steel rebar on site"
                 className="w-full h-full object-cover"
               />

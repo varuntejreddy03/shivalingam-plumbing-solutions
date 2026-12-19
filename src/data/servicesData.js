@@ -13,7 +13,7 @@ export const SERVICES = [
       'Leak detection, pressure testing & emergency repairs',
     ],
     image:
-      'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=900&q=80',
+      '/media/bathroom-3.webp',
     alt: 'Professional plumbing installation and pipework',
   },
   {
@@ -30,7 +30,7 @@ export const SERVICES = [
       'Exterior damp-proofing & crack-fill sealing',
     ],
     image:
-      'https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?auto=format&fit=crop&w=900&q=80',
+      '/media/bathroom-4.webp',
     alt: 'Terrace and wall waterproofing roller application',
   },
   {
@@ -98,7 +98,7 @@ export const SERVICES = [
       'Space-optimized & Vastu-compliant residential designs',
     ],
     image:
-      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+      '/media/kitchen-1.webp',
     alt: 'Architectural house floor plan and blueprint design',
   },
   {
