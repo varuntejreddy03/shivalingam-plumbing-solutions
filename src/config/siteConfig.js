@@ -12,22 +12,17 @@ export const SITE_CONFIG = {
   defaultWhatsappMessage:
     'Hello Shivalingam Plumbing Solutions, I would like to enquire about your services.',
 
-  locationLabel: 'Your Location, India',
+  locationLabel: '', // TODO: add real address/service area from client
   // Configurable Google Maps embed URL (replace query with actual business address or coordinates)
   mapEmbedUrl:
-    'https://www.google.com/maps?q=India&output=embed',
-  mapExternalUrl: 'https://maps.google.com/?q=India',
+    '', // TODO: add real map embed once address is confirmed
+  mapExternalUrl: '',
 
   // Optional form submission endpoint (e.g. Formspree, Basin, or custom API).
   // Set VITE_ENQUIRY_ENDPOINT in .env to enable live POST submission.
   enquiryEndpoint: import.meta.env.VITE_ENQUIRY_ENDPOINT || '',
 
-  socialLinks: [
-    { name: 'Facebook', href: 'https://facebook.com', label: 'Visit Facebook page' },
-    { name: 'YouTube', href: 'https://youtube.com', label: 'Visit YouTube channel' },
-    { name: 'Instagram', href: 'https://instagram.com', label: 'Visit Instagram profile' },
-    { name: 'LinkedIn', href: 'https://linkedin.com', label: 'Visit LinkedIn profile' },
-  ],
+  socialLinks: [], // TODO: add real client social profile URLs
 };
 
 /**

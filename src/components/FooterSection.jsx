@@ -88,6 +88,15 @@ export default function FooterSection({ preselectedService, onSelectService }) {
 
     setIsSubmitting(true);
 
+    // Send straight to WhatsApp with the filled details (no dead-end form).
+    window.open(
+      getWhatsAppUrl(
+        `Hello Shivalingam Plumbing Solutions, my name is ${trimmedName} (${cleanedPhone}). I would like to enquire about ${service}.`
+      ),
+      '_blank',
+      'noopener,noreferrer'
+    );
+
     try {
       if (SITE_CONFIG.enquiryEndpoint) {
         const res = await fetch(SITE_CONFIG.enquiryEndpoint, {
@@ -119,7 +128,7 @@ export default function FooterSection({ preselectedService, onSelectService }) {
       setPhone('');
     } catch {
       setErrorMsg(
-        'Could not reach the enquiry server. Please try again or send directly on WhatsApp below.'
+        'Your enquiry opened on WhatsApp. Please press send there to confirm.'
       );
     } finally {
       setIsSubmitting(false);
@@ -141,6 +150,7 @@ export default function FooterSection({ preselectedService, onSelectService }) {
               </span>{' '}
               and complete construction solutions.
             </p>
+            {SITE_CONFIG.socialLinks.length > 0 && (
             <div className="flex items-center gap-2.5 pt-1">
               {SITE_CONFIG.socialLinks.map((social) => (
                 <a
@@ -155,6 +165,7 @@ export default function FooterSection({ preselectedService, onSelectService }) {
                 </a>
               ))}
             </div>
+            )}
           </div>
 
           {/* Column 2 & 3 grouped neatly side-by-side on mobile */}
@@ -226,13 +237,16 @@ export default function FooterSection({ preselectedService, onSelectService }) {
                   <span>Chat on WhatsApp</span>
                 </a>
               </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#F59E0B] shrink-0 mt-0.5" />
-                <span>{SITE_CONFIG.locationLabel}</span>
-              </li>
+              {SITE_CONFIG.locationLabel && (
+                <li className="flex items-start gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#F59E0B] shrink-0 mt-0.5" />
+                  <span>{SITE_CONFIG.locationLabel}</span>
+                </li>
+              )}
             </ul>
 
-            {/* Google Maps Location Embed */}
+            {/* Google Maps embed — shown only once a real address is added */}
+            {SITE_CONFIG.mapEmbedUrl && (
             <div className="mt-3 rounded-xl overflow-hidden border border-slate-200 shadow-xs bg-slate-100">
               <iframe
                 title="Shivalingam Plumbing Solutions Location Map"
@@ -251,6 +265,7 @@ export default function FooterSection({ preselectedService, onSelectService }) {
                 <ExternalLink className="w-3 h-3 text-[#F59E0B]" />
               </a>
             </div>
+            )}
           </div>
 
           {/* Column 5: Enquiry Form Card */}
@@ -276,7 +291,8 @@ export default function FooterSection({ preselectedService, onSelectService }) {
                         <span className="text-[#F59E0B] font-semibold">
                           {submittedData.service}
                         </span>{' '}
-                        has been recorded.
+                        has been sent on WhatsApp. If WhatsApp did not open,
+                        tap the button below.
                       </p>
                     </div>
                   </div>
@@ -289,7 +305,7 @@ export default function FooterSection({ preselectedService, onSelectService }) {
                     className="w-full inline-flex items-center justify-center gap-2 bg-[#16C45B] hover:bg-[#13ae50] text-white font-semibold text-xs py-2.5 px-4 rounded-lg transition-colors"
                   >
                     <WhatsAppIcon className="w-4 h-4" />
-                    <span>Send Instant WhatsApp</span>
+                    <span>Open WhatsApp Again</span>
                   </a>
                   <button
                     type="button"
@@ -369,7 +385,7 @@ export default function FooterSection({ preselectedService, onSelectService }) {
                     disabled={isSubmitting}
                     className="w-full min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 bg-[#F59E0B] hover:bg-[#e59007] disabled:opacity-60 text-white font-semibold text-sm sm:text-xs py-2.5 px-4 rounded-lg shadow transition-colors cursor-pointer"
                   >
-                    <span>{isSubmitting ? 'Submitting...' : 'Submit Enquiry'}</span>
+                    <span>{isSubmitting ? 'Opening WhatsApp...' : 'Submit on WhatsApp'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </form>

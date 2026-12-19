@@ -14,7 +14,7 @@ export const SERVICES = [
     ],
     image:
       '/media/bathroom-3.webp',
-    alt: 'Professional plumbing installation and pipework',
+    alt: 'Modern bathroom vanity and shower fittings — client work',
   },
   {
     id: 'waterproofing',
@@ -31,7 +31,7 @@ export const SERVICES = [
     ],
     image:
       '/media/bathroom-4.webp',
-    alt: 'Terrace and wall waterproofing roller application',
+    alt: 'Marble-finish waterproofed bathroom — client work',
   },
   {
     id: 'core-cutting',
@@ -98,7 +98,7 @@ export const SERVICES = [
       'Space-optimized & Vastu-compliant residential designs',
     ],
     image:
-      '/media/kitchen-1.webp',
+      'https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?auto=format&fit=crop&w=900&q=80',
     alt: 'Architectural house floor plan and blueprint design',
   },
   {

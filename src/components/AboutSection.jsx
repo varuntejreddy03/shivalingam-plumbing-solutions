@@ -23,7 +23,7 @@ export default function AboutSection() {
     <section id="about" className="py-14 sm:py-16 lg:py-20 bg-[#F5F7FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-9 items-center">
-          {/* Left: Construction Worker Image with Orange Decorative Corner Accents */}
+          {/* Left: Client bathroom photo with orange decorative corner accents */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -34,7 +34,7 @@ export default function AboutSection() {
             <div className="relative rounded-2xl overflow-hidden shadow-xl bg-[#0B2D4D] aspect-[4/3] lg:aspect-[5/4]">
               <SafeImage
                 src="/media/bathroom-8.webp"
-                alt="Construction worker inspecting and tying structural steel rebar on site"
+                alt="Premium modern bathroom completed by Shivalingam Plumbing Solutions"
                 className="w-full h-full object-cover"
               />
               {/* Orange Top-Left Decorative Corner Wedge */}
