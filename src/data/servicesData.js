@@ -63,8 +63,8 @@ export const SERVICES = [
       'Safe site containment and debris handling',
     ],
     image:
-      'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80',
-    alt: 'RCC slab cutting and heavy concrete site work',
+      '/media/slab-cutting.webp',
+    alt: 'Workers cutting a concrete slab with a floor saw',
   },
   {
     id: 'builder-constructions',
@@ -80,8 +80,8 @@ export const SERVICES = [
       'On-time milestone tracking and transparent costing',
     ],
     image:
-      'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80',
-    alt: 'Multi-storey residential and commercial building construction',
+      '/media/builder-constructions.webp',
+    alt: 'Construction workers preparing steel reinforcement for a building slab',
   },
   {
     id: 'house-plans',
@@ -114,7 +114,7 @@ export const SERVICES = [
       'Trained centring crew ensuring smooth concrete finish',
     ],
     image:
-      'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=900&q=80',
-    alt: 'Professional centring, scaffolding, and shuttering work',
+      '/media/centring-work.webp',
+    alt: 'Aluminium concrete formwork and shuttering system',
   },
 ];

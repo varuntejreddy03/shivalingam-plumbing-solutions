@@ -22,7 +22,7 @@ export const HERO_SLIDES = [
   },
 ];
 
-export const PROJECT_CATEGORIES = ['All', 'Plumbing', 'Waterproofing', 'Core Cutting'];
+export const PROJECT_CATEGORIES = ['All', 'Plumbing', 'Waterproofing', 'Core Cutting', 'Slab Cutting', 'Building Construction', 'Centring Work'];
 
 export const PROJECTS = [
   {
@@ -138,5 +138,32 @@ export const PROJECTS = [
     description:
       'Core drilling removes a clean concrete cylinder. Photo: Toiyabe, CC BY-SA 3.0, via Wikimedia Commons.',
     image: '/media/core-cutting-2.webp',
+  },
+  {
+    id: 'slab-cutting-1',
+    title: 'Concrete Slab Cutting',
+    category: 'Slab Cutting',
+    location: 'Service Photo',
+    description:
+      'Floor-saw cutting through a concrete slab. Photo: Oregon Department of Transportation, CC BY 2.0, via Wikimedia Commons.',
+    image: '/media/slab-cutting.webp',
+  },
+  {
+    id: 'builder-constructions-1',
+    title: 'Building Construction',
+    category: 'Building Construction',
+    location: 'Service Photo',
+    description:
+      'Steel reinforcement being prepared before a concrete pour. Photo: Acabashi, CC BY-SA 4.0, via Wikimedia Commons.',
+    image: '/media/builder-constructions.webp',
+  },
+  {
+    id: 'centring-work-1',
+    title: 'Centring & Formwork',
+    category: 'Centring Work',
+    location: 'Service Photo',
+    description:
+      'Aluminium formwork and shuttering ready for concrete work. Photo: WTF Formwork, CC BY-SA 3.0, via Wikimedia Commons.',
+    image: '/media/centring-work.webp',
   },
 ];
