@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
+import gsap from 'gsap';
 import Navbar from './components/Navbar';
 import HeroBanner from './components/HeroBanner';
 import ServicesSection from './components/ServicesSection';
@@ -24,11 +25,36 @@ const TITLES = {
 export default function App() {
   const [path, setPath] = useState(window.location.pathname);
   const [enquiryService, setEnquiryService] = useState('');
+  const mainRef = useRef(null);
+
+  // Every page change: jump straight to top (instant, not smooth-scroll drift),
+  // then GSAP page-enter animation.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(mainRef.current, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'power2.out' });
+      const blocks = mainRef.current.querySelectorAll('section, header, article');
+      gsap.fromTo(
+        blocks,
+        { y: 28, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' }
+      );
+      const headings = mainRef.current.querySelectorAll('h1, h2');
+      gsap.fromTo(
+        headings,
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', stagger: 0.06, delay: 0.05, clearProps: 'transform' }
+      );
+    }, mainRef);
+    return () => ctx.revert();
+  }, [path]);
 
   useEffect(() => {
     const onPop = () => {
       setPath(window.location.pathname);
-      window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPop);
     // Intercept internal links for SPA navigation (real URLs, no reload)
@@ -115,7 +141,7 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800">
       <Navbar path={path} onSelectService={goToService} />
-      <main className="flex-1">{page}</main>
+      <main ref={mainRef} className="flex-1">{page}</main>
       <FooterSection onSelectService={goToService} />
       <FloatingWhatsApp />
       <MobileActionBar onGetQuote={() => goToEnquiry()} />
