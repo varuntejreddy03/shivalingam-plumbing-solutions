@@ -1,24 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Phone,
-  MapPin,
-  Check,
-  ArrowRight,
-  CheckCircle2,
-  AlertCircle,
-  ExternalLink,
-} from 'lucide-react';
+import React from 'react';
+import { Phone, MapPin, Check, ExternalLink } from 'lucide-react';
 import Logo from './Logo';
 import WhatsAppIcon from './WhatsAppIcon';
 import { SERVICES } from '../data/servicesData';
 import { SITE_CONFIG, getWhatsAppUrl } from '../config/siteConfig';
 
 const QUICK_LINKS = [
-  { label: 'Home', href: '#home' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact Us', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Contact Us', href: '/contact' },
 ];
 
 function SocialIconSvg({ name }) {
@@ -50,98 +42,14 @@ function SocialIconSvg({ name }) {
   }
 }
 
-export default function FooterSection({ preselectedService, onSelectService }) {
-  const [service, setService] = useState('');
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedData, setSubmittedData] = useState(null);
-
-  useEffect(() => {
-    if (preselectedService) {
-      setService(preselectedService);
-      setSubmittedData(null);
-      setErrorMsg('');
-    }
-  }, [preselectedService]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setErrorMsg('');
-
-    const trimmedName = name.trim();
-    const cleanedPhone = phone.replace(/[\s\-()]/g, '');
-
-    if (!service) {
-      setErrorMsg('Please select a service.');
-      return;
-    }
-    if (trimmedName.length < 2) {
-      setErrorMsg('Please enter your name (at least 2 characters).');
-      return;
-    }
-    if (!/^\+?\d{10,14}$/.test(cleanedPhone)) {
-      setErrorMsg('Please enter a valid 10-digit phone number.');
-      return;
-    }
-
-    setIsSubmitting(true);
-
-    // Send straight to WhatsApp with the filled details (no dead-end form).
-    window.open(
-      getWhatsAppUrl(
-        `Hello Shivalingam Plumbing Solutions, my name is ${trimmedName} (${cleanedPhone}). I would like to enquire about ${service}.`
-      ),
-      '_blank',
-      'noopener,noreferrer'
-    );
-
-    try {
-      if (SITE_CONFIG.enquiryEndpoint) {
-        const res = await fetch(SITE_CONFIG.enquiryEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: JSON.stringify({
-            service,
-            name: trimmedName,
-            phone: cleanedPhone,
-            source: 'website-footer-enquiry-form',
-            submittedAt: new Date().toISOString(),
-          }),
-        });
-        if (!res.ok) {
-          throw new Error('Submission request failed');
-        }
-      }
-
-      setSubmittedData({
-        service,
-        name: trimmedName,
-        phone: cleanedPhone,
-      });
-      setService('');
-      setName('');
-      setPhone('');
-    } catch {
-      setErrorMsg(
-        'Your enquiry opened on WhatsApp. Please press send there to confirm.'
-      );
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
+export default function FooterSection({ onSelectService }) {
   return (
     <footer id="contact" className="bg-white border-t border-slate-200">
       {/* Main Multi-Column Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-7">
           {/* Column 1: Company Information */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-4 space-y-4">
             <Logo compact />
             <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed max-w-xs">
               Your trusted partner for{' '}
@@ -190,7 +98,7 @@ export default function FooterSection({ preselectedService, onSelectService }) {
             </div>
 
             {/* Column 3: Our Services */}
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-3">
               <h3 className="font-heading text-sm font-bold text-[#0B2D4D] mb-3.5">
                 Our Services
               </h3>
@@ -211,8 +119,8 @@ export default function FooterSection({ preselectedService, onSelectService }) {
             </div>
           </div>
 
-          {/* Column 4: Contact Us + Google Maps Embed */}
-          <div className="lg:col-span-2">
+          {/* Column 4: Contact Us */}
+          <div className="lg:col-span-3">
             <h3 className="font-heading text-sm font-bold text-[#0B2D4D] mb-3.5">
               Contact Us
             </h3>
@@ -268,130 +176,6 @@ export default function FooterSection({ preselectedService, onSelectService }) {
             )}
           </div>
 
-          {/* Column 5: Enquiry Form Card */}
-          <div className="md:col-span-2 lg:col-span-3">
-            <div
-              id="enquiry-form"
-              className="bg-[#0B2D4D] rounded-2xl p-5 text-white shadow-xl"
-            >
-              <h3 className="font-heading text-base font-bold text-white mb-3.5">
-                Enquiry Form
-              </h3>
-
-              {submittedData ? (
-                <div className="bg-[#123E63] rounded-xl p-4 border border-white/10 space-y-3">
-                  <div className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-[#16C45B] shrink-0 mt-0.5" />
-                    <div className="text-xs leading-relaxed">
-                      <p className="font-semibold text-white">
-                        Thank you, {submittedData.name}!
-                      </p>
-                      <p className="text-slate-200 mt-1">
-                        Your enquiry for{' '}
-                        <span className="text-[#F59E0B] font-semibold">
-                          {submittedData.service}
-                        </span>{' '}
-                        has been sent on WhatsApp. If WhatsApp did not open,
-                        tap the button below.
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href={getWhatsAppUrl(
-                      `Hello Shivalingam Plumbing Solutions, my name is ${submittedData.name} (${submittedData.phone}). I would like to enquire about ${submittedData.service}.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 bg-[#16C45B] hover:bg-[#13ae50] text-white font-semibold text-xs py-2.5 px-4 rounded-lg transition-colors"
-                  >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    <span>Open WhatsApp Again</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedData(null)}
-                    className="w-full text-[11px] text-slate-300 hover:text-white underline cursor-pointer"
-                  >
-                    Submit another enquiry
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
-                  <div>
-                    <label htmlFor="enquiry-service" className="sr-only">
-                      Select Service
-                    </label>
-                    <select
-                      id="enquiry-service"
-                      value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      required
-                      className="w-full rounded-lg bg-white text-[#0B2D4D] text-base sm:text-xs font-medium px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
-                    >
-                      <option value="">Select Service</option>
-                      {SERVICES.map((item) => (
-                        <option key={item.id} value={item.title}>
-                          {item.title}
-                        </option>
-                      ))}
-                      <option value="General Construction Enquiry">
-                        General Construction Enquiry
-                      </option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="enquiry-name" className="sr-only">
-                      Your Name
-                    </label>
-                    <input
-                      id="enquiry-name"
-                      type="text"
-                      placeholder="Your Name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                      className="w-full rounded-lg bg-white text-[#0B2D4D] placeholder:text-slate-400 text-base sm:text-xs px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
-                    />
-                  </div>
-
-                  <div>
-                    <label htmlFor="enquiry-phone" className="sr-only">
-                      Phone Number
-                    </label>
-                    <input
-                      id="enquiry-phone"
-                      type="tel"
-                      placeholder="Phone Number"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      required
-                      className="w-full rounded-lg bg-white text-[#0B2D4D] placeholder:text-slate-400 text-base sm:text-xs px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"
-                    />
-                  </div>
-
-                  {errorMsg && (
-                    <div
-                      role="alert"
-                      className="flex items-start gap-1.5 text-[11px] text-amber-300 bg-red-950/40 rounded-lg px-2.5 py-2"
-                    >
-                      <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                      <span>{errorMsg}</span>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full min-h-[44px] sm:min-h-0 inline-flex items-center justify-center gap-1.5 bg-[#F59E0B] hover:bg-[#e59007] disabled:opacity-60 text-white font-semibold text-sm sm:text-xs py-2.5 px-4 rounded-lg shadow transition-colors cursor-pointer"
-                  >
-                    <span>{isSubmitting ? 'Opening WhatsApp...' : 'Submit on WhatsApp'}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
         </div>
       </div>
 

@@ -5,17 +5,18 @@ import Logo from './Logo';
 import WhatsAppIcon from './WhatsAppIcon';
 import { SERVICES } from '../data/servicesData';
 import { getWhatsAppUrl } from '../config/siteConfig';
+import { navigate } from '../router';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home', href: '#home' },
-  { id: 'about', label: 'About Us', href: '#about' },
-  { id: 'services', label: 'Services', href: '#services', hasDropdown: true },
-  { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'contact', label: 'Contact Us', href: '#contact' },
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'about', label: 'About Us', href: '/about' },
+  { id: 'services', label: 'Services', href: '/services', hasDropdown: true },
+  { id: 'projects', label: 'Projects', href: '/projects' },
+  { id: 'contact', label: 'Contact Us', href: '/contact' },
 ];
 
-export default function Navbar({ onSelectService }) {
-  const [activeNav, setActiveNav] = useState('home');
+export default function Navbar({ path = '/', onSelectService }) {
+  const activeNav = path === '/' ? 'home' : path.replace('/', '').split('/')[0];
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -26,27 +27,6 @@ export default function Navbar({ onSelectService }) {
     const handleScroll = () => {
       setScrolled(window.scrollY > 12);
 
-      const sectionMap = [
-        { id: 'home', nav: 'home' },
-        { id: 'services', nav: 'services' },
-        { id: 'about', nav: 'about' },
-        { id: 'why-choose-us', nav: 'about' },
-        { id: 'projects', nav: 'projects' },
-        { id: 'how-we-work', nav: 'projects' },
-        { id: 'contact', nav: 'contact' },
-      ];
-      const scrollPos = window.scrollY + 130;
-      for (const item of sectionMap) {
-        const el = document.getElementById(item.id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveNav(item.nav);
-            break;
-          }
-        }
-      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -73,23 +53,15 @@ export default function Navbar({ onSelectService }) {
     };
   }, []);
 
-  const handleLinkClick = (id) => {
-    setActiveNav(id);
+  const handleLinkClick = () => {
     setServicesOpen(false);
     setMobileOpen(false);
   };
 
   const handleServicePick = (service) => {
-    setActiveNav('services');
     setServicesOpen(false);
     setMobileOpen(false);
-    const servicesEl = document.getElementById('services');
-    if (servicesEl) {
-      servicesEl.scrollIntoView({ behavior: 'smooth' });
-    }
-    if (onSelectService) {
-      onSelectService(service);
-    }
+    if (onSelectService) onSelectService(service);
   };
 
   return (
@@ -117,7 +89,7 @@ export default function Navbar({ onSelectService }) {
                   >
                     <button
                       type="button"
-                      onClick={() => setServicesOpen((prev) => !prev)}
+                      onClick={() => { setServicesOpen(false); navigate('/services'); }}
                       aria-expanded={servicesOpen}
                       aria-haspopup="true"
                       className={`inline-flex items-center gap-1 py-2 text-[14.5px] font-medium transition-colors cursor-pointer relative ${
