@@ -46,9 +46,8 @@ export const SERVICES = [
       'Vertical & horizontal drilling for pipes and AC ducts',
       'Dust-controlled & water-cooled precision equipment',
     ],
-    image:
-      'https://images.unsplash.com/photo-1664304298826-57235ff43624?auto=format&fit=crop&w=900&q=80',
-    alt: 'Precision concrete core cutting drill on RCC slab',
+    image: '/media/core-cutting-1.webp',
+    alt: 'Diamond core cutting machine drilling a circular hole through a concrete wall',
   },
   {
     id: 'slab-cutting',

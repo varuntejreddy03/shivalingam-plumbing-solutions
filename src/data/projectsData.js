@@ -22,7 +22,7 @@ export const HERO_SLIDES = [
   },
 ];
 
-export const PROJECT_CATEGORIES = ['All', 'Plumbing', 'Waterproofing'];
+export const PROJECT_CATEGORIES = ['All', 'Plumbing', 'Waterproofing', 'Core Cutting'];
 
 export const PROJECTS = [
   {
@@ -120,5 +120,23 @@ export const PROJECTS = [
     location: 'Client Project',
     description: 'Bathroom and kitchen work shared by Shivalingam Plumbing Solutions.',
     image: '/media/bathroom-8.webp',
+  },
+  {
+    id: 'core-cutting-1',
+    title: 'Core Cutting Through Concrete Wall',
+    category: 'Core Cutting',
+    location: 'Service Photo',
+    description:
+      'Diamond core cutting for clean circular holes in concrete. Photo: Costantino Figini, public domain, via Wikimedia Commons.',
+    image: '/media/core-cutting-1.webp',
+  },
+  {
+    id: 'core-cutting-2',
+    title: 'Concrete Core Drilling',
+    category: 'Core Cutting',
+    location: 'Service Photo',
+    description:
+      'Core drilling removes a clean concrete cylinder. Photo: Toiyabe, CC BY-SA 3.0, via Wikimedia Commons.',
+    image: '/media/core-cutting-2.webp',
   },
 ];
